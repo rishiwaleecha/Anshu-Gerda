@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Isha Miss</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #fdf6e3;
+            --accent: #d4af37;
+            --text: #4a4a4a;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        .font-cursive { font-family: 'Dancing Script', cursive; }
+        .font-serif { font-family: 'Lora', serif; }
+        
+        .fade-in { animation: fadeIn 1.5s ease-in forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page { display: none; min-height: 100vh; }
+        .page.active { display: block; }
+
+        .image-slot {
+            width: 100%;
+            max-width: 400px;
+            height: 500px;
+            background: #eee;
+            border: 8px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .spiritual-bg {
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+        }
+
+        .flower-btn {
+            transition: transform 0.3s ease;
+        }
+        .flower-btn:hover { transform: scale(1.1); }
+
+        .floating { animation: float 3s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="spiritual-bg">
+
+    <!-- Page 1: The Tribute -->
+    <div id="page1" class="page active px-4 py-12 md:py-20 max-w-6xl mx-auto">
+        <header class="text-center mb-16 fade-in">
+            <h1 class="text-5xl md:text-7xl font-cursive text-amber-700 mb-4">Happy Birthday, Isha Miss</h1>
+            <p class="text-lg italic font-serif text-amber-900 opacity-80">A Tribute to Grace, Guidance, and Seva</p>
+        </header>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <!-- Image Slot -->
+            <div class="flex justify-center fade-in">
+                <div class="image-slot">
+                    <img src="isha miss.jpg" alt="Isha Miss" class="w-full h-full object-cover shadow-inner" onerror="this.parentElement.innerHTML='<div class=\'text-center p-8 text-gray-400\'><p class=\'font-serif italic text-sm text-gray-500\'>Photo of Isha Miss</p></div>'">
+                </div>
+            </div>
+
+            <!-- Message Section -->
+            <div class="fade-in" style="animation-delay: 0.5s;">
+                <div class="bg-white p-8 md:p-12 shadow-sm rounded-lg border-l-4 border-amber-500 leading-relaxed font-serif text-gray-700 italic text-lg">
+                    "On your birthday, I remember you, Isha Miss—a teacher who nurtured me like a mother and guided me with such grace. Though you are now my ex-teacher, a blessed child of Radha–Krishna and Waheguruji, you taught me far more than lessons from books. You taught me through seva, humility, and love. Once your favourite child, I still miss your guidance, your teachings, and even the simple seva of bringing tea from upstairs—memories I hold close to my heart.<br><br>
+                    Your words carried a quiet strength that stayed with me long after the classroom fell silent. You saw potential in me when I was full of doubt, corrected me with patience, and celebrated my smallest progress as if it were something extraordinary. Being around you made learning feel sacred, and discipline feel gentle and kind.<br><br>
+                    Even today, when I feel lost or unsure, I find myself remembering your lessons—both spoken and lived—and they steady me. The values you instilled continue to shape who I am becoming, reminding me to walk with humility, faith, and compassion. Though time has changed our roles, my respect and affection for you remain unchanged. On your birthday, I offer a silent prayer of gratitude, hoping you know that your light still guides me, lovingly and always."<br><br> — Anshu gerda
+                </div>
+                <div class="mt-8 text-right">
+                    <button onclick="navigate(2)" class="px-8 py-3 bg-amber-700 text-white rounded-full hover:bg-amber-800 transition shadow-lg">
+                        Continue to My Prayer &rarr;
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Spiritual Prayer Wall -->
+    <div id="page2" class="page px-4 py-12 md:py-20 max-w-4xl mx-auto text-center">
+        <div class="fade-in">
+            <h2 class="text-4xl md:text-5xl font-cursive text-amber-800 mb-8">A Virtual Offering of Gratitude</h2>
+            <p class="text-lg font-serif mb-12 text-gray-600">May the blessings of Radha-Krishna and Waheguruji always protect you.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <!-- Lighting a Diya/Candle -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-amber-100 flex flex-col items-center">
+                    <div id="diya" class="text-6xl mb-4 grayscale transition-all duration-1000">🕯️</div>
+                    <h3 class="font-bold text-xl mb-2">Light a Prayer</h3>
+                    <p class="text-sm text-gray-500 mb-6 italic">In honor of the wisdom you shared.</p>
+                    <button onclick="toggleLight()" id="lightBtn" class="px-6 py-2 border-2 border-amber-600 text-amber-700 rounded-full hover:bg-amber-50 transition">
+                        Light the Diya
+                    </button>
+                </div>
+
+                <!-- Offering Flowers -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-amber-100 flex flex-col items-center">
+                    <div id="flower-container" class="h-16 flex items-center justify-center text-4xl gap-2">
+                        <!-- Flowers appear here -->
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Offer Flowers</h3>
+                    <p class="text-sm text-gray-500 mb-6 italic">Symbols of seva and love.</p>
+                    <button onclick="addFlower()" class="px-6 py-2 border-2 border-amber-600 text-amber-700 rounded-full hover:bg-amber-50 transition">
+                        Offer a Lotus
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-amber-50 p-10 rounded-3xl border-2 border-dashed border-amber-200">
+                <p class="text-2xl font-cursive text-amber-900 mb-4 italic">"Satnam Waheguru — Radhe Radhe"</p>
+                <p class="text-gray-600 font-serif leading-loose">
+                    May your year be filled with the same peace you brought to our hearts. <br>
+                    May your path be paved with health, joy, and the divine grace you always serve. <br>
+                    Thank you for being more than a teacher.
+                </p>
+            </div>
+
+            <div class="mt-12">
+                <button onclick="navigate(1)" class="text-amber-800 underline font-medium">
+                    &larr; Back to my message
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function navigate(pageNum) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNum).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function toggleLight() {
+            const diya = document.getElementById('diya');
+            const btn = document.getElementById('lightBtn');
+            if(diya.classList.contains('grayscale')) {
+                diya.classList.remove('grayscale');
+                diya.classList.add('floating');
+                diya.innerHTML = '🪔';
+                btn.innerText = 'Prayer Sent';
+                btn.classList.add('bg-amber-100');
+            }
+        }
+
+        function addFlower() {
+            const container = document.getElementById('flower-container');
+            const flower = document.createElement('span');
+            flower.innerHTML = '🪷';
+            flower.className = 'fade-in floating';
+            if(container.children.length < 5) {
+                container.appendChild(flower);
+            } else {
+                // Flash effect if many flowers
+                container.style.transform = 'scale(1.1)';
+                setTimeout(() => container.style.transform = 'scale(1)', 200);
+            }
+        }
+    </script>
+</body>
+</html>
